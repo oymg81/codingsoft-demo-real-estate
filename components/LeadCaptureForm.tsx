@@ -82,16 +82,9 @@ export default function LeadCaptureForm() {
     e.preventDefault();
     setStatus("submitting");
 
-    // TODO: Replace with actual API call to Resend or a Server Action
-    // For now, simulate a delay and show success
+    // Simulate a delay and show success (Almost done state)
     await new Promise((r) => setTimeout(r, 1200));
 
-    // Redirect to CodingSoft start page after "submission"
-    window.open(
-      "https://www.codingsoft.tech/start-project?industry=real-estate",
-      "_blank",
-      "noopener,noreferrer"
-    );
     setStatus("success");
     setForm(INITIAL);
   }
@@ -130,13 +123,24 @@ export default function LeadCaptureForm() {
 
         {/* Form */}
         {status === "success" ? (
-          <div className="text-center py-20 border border-[#C8A15A]/30 bg-[#343030]">
-            <span className="block text-4xl mb-4 text-[#C8A15A]">✦</span>
-            <h3 className="font-serif text-[#F8F8F8] text-2xl mb-3">
-              Thank You!
+          <div className="text-center py-16 px-8 border border-[#C8A15A]/30 bg-[#1F1F1F] max-w-2xl mx-auto">
+            <span className="block text-4xl mb-6 text-[#C8A15A]">✦</span>
+            <h3 className="font-serif text-[#F8F8F8] text-2xl mb-4">
+              Almost done!
             </h3>
-            <p className="text-[#D6D1CB]">
-              Your request has been received. We'll be in touch within 24 hours.
+            <p className="text-[#D6D1CB] mb-8 max-w-md mx-auto leading-relaxed">
+              This is a demo website. To securely submit your project request, please continue to the official CodingSoft Technology project form.
+            </p>
+            <a
+              href="https://www.codingsoft.tech/start-project/?industry=real-estate&source=real-estate-demo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-[#C8A15A] hover:bg-[#E3C78B] text-[#1F1F1F] font-semibold text-sm tracking-widest uppercase px-8 py-4 transition-all duration-200 hover:shadow-[0_8px_30px_rgba(200,161,90,0.4)]"
+            >
+              Continue to Official Form
+            </a>
+            <p className="text-xs text-[#D6D1CB]/40 mt-4">
+              You will be redirected to CodingSoft Technology.
             </p>
           </div>
         ) : (

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 
 const CTA_URL =
-  "https://www.codingsoft.tech/start-project?industry=real-estate";
+  "https://www.codingsoft.tech/start-project/?industry=real-estate&source=real-estate-demo";
 
 const NAV_LINKS = [
   { label: "Home", href: "#home" },

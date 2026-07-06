@@ -3,7 +3,7 @@ import { existsSync } from "fs";
 import path from "path";
 
 const CTA_URL =
-  "https://www.codingsoft.tech/start-project?industry=real-estate";
+  "https://www.codingsoft.tech/start-project/?industry=real-estate&source=real-estate-demo";
 
 // Check if the video file exists (server-side)
 function videoExists(): boolean {
