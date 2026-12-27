@@ -15,6 +15,15 @@
   --cs-white:          #F8F8F8;
   --cs-muted:          #D6D1CB;
 
+  /* Southern California Coastal Luxury Surface Tokens */
+  --ca-ivory:          #FAF8F4;
+  --ca-sand:           #F2EDE4;
+  --ca-stone-border:   #DDD5C7;
+  --ca-ink:            #1F1C1A;
+  --ca-ink-muted:      #544C45;
+  --ca-bronze:         #876324;
+  --ca-bronze-dark:    #6D4E1B;
+
   /* Fonts */
   --font-serif:  var(--font-cormorant), 'Georgia', serif;
   --font-sans:   var(--font-inter), 'Helvetica Neue', Arial, sans-serif;
@@ -28,8 +37,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--cs-bg-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -44,7 +58,26 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
   line-height: 1.15;
-  color: var(--cs-white);
+}
+
+/* ──────────────────────────────────────────────────
+   Accessible Focus Indicators & Utilities
+────────────────────────────────────────────────── */
+:where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--cs-gold);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 /* ──────────────────────────────────────────────────
@@ -78,10 +111,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ──────────────────────────────────────────────────
-   Animations
+   Motion (Opt-in when user allows motion)
 ────────────────────────────────────────────────── */
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -90,24 +123,21 @@ h1, h2, h3, h4, h5, h6 {
   to   { opacity: 1; }
 }
 
-@keyframes shimmer {
-  0%   { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
 @keyframes scrollBounce {
   0%, 100% { transform: translateY(0); }
   50%       { transform: translateY(8px); }
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out both;
-}
-.animate-fade-in {
-  animation: fadeIn 1s ease-out both;
-}
-.animate-scroll-bounce {
-  animation: scrollBounce 1.5s ease-in-out infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out both;
+  }
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out both;
+  }
+  .animate-scroll-bounce {
+    animation: scrollBounce 1.5s ease-in-out infinite;
+  }
 }
 
 .delay-100 { animation-delay: 0.1s; }

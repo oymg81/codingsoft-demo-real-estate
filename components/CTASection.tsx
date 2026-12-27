@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const CTA_URL =
   "https://www.codingsoft.tech/start-project/?industry=real-estate&source=real-estate-demo";
 
@@ -49,17 +51,17 @@ export default function CTASection() {
         <p className="text-[#D6D1CB] leading-relaxed mb-10 max-w-2xl mx-auto">
           CodingSoft Technology builds conversion-focused real estate websites
           for realtors, brokers, and property professionals who want a premium
-          digital presence. Let's build yours.
+          digital presence. Let&apos;s build yours.
         </p>
 
         {/* Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
           <a
             href={CTA_URL}
             target="_blank"
             rel="noopener noreferrer"
             id="cta-section-primary"
-            className="group inline-flex items-center gap-3 bg-[#C8A15A] hover:bg-[#E3C78B] text-[#1F1F1F] font-semibold text-sm tracking-widest uppercase px-10 py-5 transition-all duration-300 hover:shadow-[0_8px_40px_rgba(200,161,90,0.5)] hover:-translate-y-0.5"
+            className="group inline-flex items-center justify-center gap-3 bg-[#C8A15A] hover:bg-[#E3C78B] text-[#1F1F1F] font-semibold text-sm tracking-widest uppercase px-10 py-5 transition-all duration-300 hover:shadow-[0_8px_40px_rgba(200,161,90,0.5)] hover:-translate-y-0.5"
           >
             Start My Project
             <svg
@@ -78,22 +80,20 @@ export default function CTASection() {
             </svg>
           </a>
 
-          <a
-            href={CTA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            id="cta-section-secondary"
-            className="inline-flex items-center gap-2 border border-[#C8A15A] text-[#C8A15A] hover:bg-[#C8A15A]/10 font-semibold text-sm tracking-widest uppercase px-10 py-5 transition-all duration-300"
+          <Link
+            href="/demo/california"
+            id="cta-section-demo"
+            className="inline-flex items-center justify-center gap-2 border border-[#C8A15A] text-[#C8A15A] hover:bg-[#C8A15A]/10 font-semibold text-sm tracking-widest uppercase px-10 py-5 transition-all duration-300"
           >
-            Schedule a Demo
-          </a>
+            Explore Live Demo
+          </Link>
         </div>
 
         {/* Trust badges */}
-        <div className="mt-14 flex flex-wrap justify-center gap-8 text-xs text-[#D6D1CB]/70 tracking-widest uppercase">
+        <div className="mt-14 flex flex-wrap justify-center gap-8 text-xs text-[#D6D1CB]/80 tracking-widest uppercase">
           {[
             "✦ No Lock-in Contracts",
-            "✦ 30-Day Launch",
+            "✦ Conversion-Focused UX",
             "✦ Full Source Code Ownership",
             "✦ Dedicated Support",
           ].map((badge) => (

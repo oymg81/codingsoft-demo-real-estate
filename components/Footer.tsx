@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const CTA_URL =
   "https://www.codingsoft.tech/start-project/?industry=real-estate&source=real-estate-demo";
@@ -152,6 +153,14 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/demo/california"
+                  className="text-sm font-medium text-[#C8A15A] hover:text-[#E3C78B] transition-colors duration-200"
+                >
+                  Explore Live Demo (CA)
+                </Link>
+              </li>
             </ul>
           </nav>
 

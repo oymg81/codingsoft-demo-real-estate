@@ -56,7 +56,7 @@ export default function AboutPreview() {
               engineered for maximum impact and conversion.
             </p>
             <p className="text-[#D6D1CB] leading-relaxed mb-8">
-              Whether you're an independent realtor, a boutique brokerage, or a
+              Whether you&apos;re an independent realtor, a boutique brokerage, or a
               large real estate team, CodingSoft Technology delivers custom
               websites that elevate your brand and drive measurable results.
             </p>
@@ -126,13 +126,13 @@ export default function AboutPreview() {
           </div>
         </div>
 
-        {/* Bottom Trust Strip */}
+        {/* Bottom Engineering Highlights Strip */}
         <div className="mt-20 pt-12 border-t border-[#4A4444] grid grid-cols-2 md:grid-cols-4 gap-8">
           {[
-            { value: "500+", label: "Websites Built" },
-            { value: "12+", label: "Years Experience" },
-            { value: "98%", label: "Client Satisfaction" },
-            { value: "30 Days", label: "Avg. Delivery Time" },
+            { value: "Custom UI", label: "Tailored Brand Design" },
+            { value: "IDX-Ready", label: "MLS Search Architecture" },
+            { value: "WCAG AA", label: "Accessible & Fast" },
+            { value: "Full Code", label: "Client Source Ownership" },
           ].map((item) => (
             <div key={item.label} className="text-center">
               <p

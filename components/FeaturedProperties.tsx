@@ -133,7 +133,7 @@ export default function FeaturedProperties() {
           </h2>
           <p className="text-[#D6D1CB] max-w-2xl mx-auto leading-relaxed">
             Explore our curated selection of premium real estate across South
-            Florida's most sought-after communities. These are demo listings
+            Florida&apos;s most sought-after communities. These are demo listings
             showcasing how your properties can be presented online.
           </p>
         </div>

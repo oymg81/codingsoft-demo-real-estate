@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const CTA_URL =
   "https://www.codingsoft.tech/start-project/?industry=real-estate&source=real-estate-demo";
@@ -77,7 +78,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Nav Links */}
-        <ul className="hidden lg:flex items-center gap-8" role="list">
+        <ul className="hidden lg:flex items-center gap-7" role="list">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
@@ -89,6 +90,15 @@ export default function Navbar() {
               </a>
             </li>
           ))}
+          <li>
+            <Link
+              href="/demo/california"
+              id="navbar-live-demo"
+              className="text-sm font-semibold tracking-widest uppercase text-[#C8A15A] hover:text-[#E3C78B] transition-colors duration-200 border-b border-[#C8A15A]/60 pb-0.5"
+            >
+              Live Demo
+            </Link>
+          </li>
         </ul>
 
         {/* Desktop CTA */}
@@ -151,6 +161,15 @@ export default function Navbar() {
               </a>
             </li>
           ))}
+          <li>
+            <Link
+              href="/demo/california"
+              onClick={() => setMenuOpen(false)}
+              className="block text-base font-semibold tracking-widest uppercase text-[#C8A15A] hover:text-[#E3C78B] transition-colors duration-200 py-2 border-b border-[#4A4444]/50"
+            >
+              Explore Live Demo
+            </Link>
+          </li>
           <li className="pt-2">
             <a
               href={CTA_URL}

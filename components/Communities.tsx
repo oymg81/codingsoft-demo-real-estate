@@ -63,7 +63,7 @@ export default function Communities() {
             Explore Communities
           </h2>
           <p className="text-[#D6D1CB] max-w-2xl mx-auto leading-relaxed">
-            Discover South Florida's most prestigious neighborhoods. Each
+            Discover South Florida&apos;s most prestigious neighborhoods. Each
             community offers a unique lifestyle — from vibrant city living to
             tranquil waterfront retreats.
           </p>

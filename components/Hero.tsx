@@ -1,3 +1,4 @@
+import Link from "next/link";
 import HeroVideo from "./HeroVideo";
 import { existsSync } from "fs";
 import path from "path";
@@ -66,7 +67,7 @@ export default function Hero() {
       />
 
       {/* ── Hero Content ── */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-10 text-center">
+      <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-10 pt-28 pb-20 lg:py-24 text-center">
         {/* Eyebrow label */}
         <p
           className="animate-fade-in delay-100 mb-6 inline-block text-xs font-semibold tracking-[0.3em] uppercase text-[#C8A15A] border border-[#C8A15A]/40 px-4 py-2"
@@ -109,15 +110,17 @@ export default function Hero() {
         </p>
 
         {/* CTA Buttons */}
-        <div className="animate-fade-in-up delay-500 flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <a
-            href={CTA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            id="hero-primary-cta"
-            className="group inline-flex items-center gap-3 bg-[#C8A15A] hover:bg-[#E3C78B] text-[#1F1F1F] font-semibold text-sm tracking-widest uppercase px-10 py-5 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(200,161,90,0.45)] hover:-translate-y-0.5"
+        <div className="animate-fade-in-up delay-500 flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center">
+          <Link
+            href="/demo/california"
+            id="hero-live-demo-cta"
+            className="group inline-flex items-center gap-3 bg-[#C8A15A] hover:bg-[#E3C78B] text-[#1F1F1F] font-semibold text-sm tracking-widest uppercase px-9 py-5 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(200,161,90,0.45)] hover:-translate-y-0.5"
           >
-            Request This Website
+            <span
+              aria-hidden="true"
+              className="w-2 h-2 rounded-full bg-[#1F1F1F]"
+            />
+            Explore Live Demo
             <svg
               aria-hidden="true"
               className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200"
@@ -132,6 +135,16 @@ export default function Hero() {
                 d="M17 8l4 4m0 0l-4 4m4-4H3"
               />
             </svg>
+          </Link>
+
+          <a
+            href={CTA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            id="hero-primary-cta"
+            className="inline-flex items-center gap-2 border border-[#C8A15A] text-[#C8A15A] hover:bg-[#C8A15A]/15 font-semibold text-sm tracking-widest uppercase px-9 py-5 transition-all duration-300"
+          >
+            Request This Website
           </a>
 
           <a
@@ -139,23 +152,23 @@ export default function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             id="hero-secondary-cta"
-            className="inline-flex items-center gap-2 border border-[#C8A15A] text-[#C8A15A] hover:bg-[#C8A15A]/10 font-semibold text-sm tracking-widest uppercase px-10 py-5 transition-all duration-300"
+            className="inline-flex items-center gap-2 border border-[#F8F8F8]/35 text-[#F8F8F8] hover:border-[#C8A15A] hover:text-[#C8A15A] font-semibold text-sm tracking-widest uppercase px-8 py-5 transition-all duration-300"
           >
             Schedule a Demo
           </a>
         </div>
 
-        {/* Stats Row */}
+        {/* Platform Capabilities Row */}
         <div className="animate-fade-in-up delay-600 mt-16 flex flex-wrap justify-center gap-12 border-t border-[#4A4444]/60 pt-12">
           {[
-            { value: "500+", label: "Websites Delivered" },
-            { value: "100%", label: "Mobile-First Design" },
-            { value: "24h", label: "Rapid Onboarding" },
+            { value: "Interactive", label: "Property Search & Lead Flows" },
+            { value: "Mobile-First", label: "Responsive Architecture" },
+            { value: "SEO-Ready", label: "Modern Next.js Foundation" },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <p
                 className="font-serif text-[#C8A15A]"
-                style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)" }}
+                style={{ fontSize: "clamp(1.6rem, 2.8vw, 2.25rem)" }}
               >
                 {stat.value}
               </p>
